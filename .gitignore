@@ -1,1 +1,27 @@
 
+
+# Python files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Private environment variables
+.env
+.env.*
+!.env.example
+
+# Notebook temporary files
+.ipynb_checkpoints/
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
