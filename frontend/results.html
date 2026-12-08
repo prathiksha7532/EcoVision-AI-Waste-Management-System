@@ -1,1 +1,95 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results | EcoVision</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🌿 EcoVision</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scanner.html">AI Scanner</a>
+        <a href="suggestions.html">Suggestions</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About</a>
+    </nav>
+    <a href="scanner.html" class="nav-button">Scan Again</a>
+</header>
+
+<section class="results-section">
+
+    <div class="results-heading">
+        <span class="section-tag">AI ANALYSIS</span>
+        <h1>Waste Prediction <span>Results</span></h1>
+        <p>Your waste image analysis will appear below.</p>
+    </div>
+
+    <div class="result-card">
+
+        <div class="result-image" id="resultImage">
+            <p>Your uploaded image will appear here.</p>
+        </div>
+
+        <div class="result-details">
+            <span class="section-tag">PREDICTED CATEGORY</span>
+            <h2 id="predictedCategory">Waiting for Prediction</h2>
+
+            <p>Prediction Confidence</p>
+            <h1 id="confidenceValue">--%</h1>
+
+            <p id="categoryDescription">
+                Your waste category description will appear here.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="confidence-card">
+        <h2>Category Confidence Scores</h2>
+        <p>AI prediction scores for all six waste categories.</p>
+
+        <div id="confidenceScores">
+            <p>Prediction scores will appear here.</p>
+        </div>
+    </div>
+
+    <div class="suggestion-card">
+        <div class="feature-icon">♻️</div>
+        <h2>Recycling Suggestion</h2>
+        <p id="recyclingSuggestion">
+            Your recycling suggestion will appear here.
+        </p>
+
+        <h3>Proper Disposal Instructions</h3>
+        <p id="disposalInstructions">
+            Disposal instructions will appear here.
+        </p>
+    </div>
+
+    <div class="result-buttons">
+        <a href="scanner.html" class="primary-button">
+            Scan Another Image →
+        </a>
+
+        <a href="suggestions.html" class="secondary-button">
+            View Recycling Guide
+        </a>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <h2>🌿 EcoVision</h2>
+    <p>AI-Powered Smart Waste Management System</p>
+    <p>© 2026 EcoVision</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
+
