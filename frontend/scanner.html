@@ -1,1 +1,73 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Waste Scanner | EcoVision</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🌿 EcoVision</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scanner.html">AI Scanner</a>
+        <a href="suggestions.html">Suggestions</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About</a>
+    </nav>
+    <a href="scanner.html" class="nav-button">Start Scanning</a>
+</header>
+
+<section class="scanner-section">
+    <div class="scanner-heading">
+        <span class="section-tag">ARTIFICIAL INTELLIGENCE</span>
+        <h1>AI Waste <span>Scanner</span></h1>
+        <p>Upload a waste image and let EcoVision identify its category.</p>
+    </div>
+
+    <div class="scanner-card">
+        <div class="upload-icon">📸</div>
+        <h2>Upload Your Waste Image</h2>
+        <p>Choose an image from your device to get started.</p>
+
+        <input type="file" id="wasteImage" accept="image/*">
+
+        <div id="imagePreview" class="image-preview">
+            <p>Your image preview will appear here.</p>
+        </div>
+
+        <button id="classifyButton" class="primary-button" disabled>
+            🤖 Classify Waste
+        </button>
+
+        <p id="statusMessage" aria-live="polite">
+            Supported format: JPG, JPEG, PNG
+        </p>
+    </div>
+
+    <div class="category-list">
+        <h2>Categories Our AI Can Identify</h2>
+        <div class="category-grid">
+            <div class="category-item">📦 Cardboard</div>
+            <div class="category-item">🍾 Glass</div>
+            <div class="category-item">🥫 Metal</div>
+            <div class="category-item">📄 Paper</div>
+            <div class="category-item">🧴 Plastic</div>
+            <div class="category-item">🗑️ Trash</div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <h2>🌿 EcoVision</h2>
+    <p>AI-Powered Smart Waste Management System</p>
+    <p>© 2026 EcoVision</p>
+</footer>
+
+<script src="js/scanner.js"></script>
+</body>
+</html>
+
