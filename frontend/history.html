@@ -1,1 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | EcoVision</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">EcoVision</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scanner.html">AI Scanner</a>
+            <a href="suggestions.html">Suggestions</a>
+            <a href="history.html">History</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+<main class="history-section">
+    <h1>Scan History</h1>
+    <p>View your previous waste classification results.</p>
+
+    <div class="history-container">
+        <div class="history-header">
+            <h2>Previous Scans</h2>
+            <button id="clearHistoryButton" type="button">Clear History</button>
+        </div>
+
+        <div id="historyList">
+            <p id="emptyHistory">No scans yet. Visit the AI Scanner to classify waste.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 EcoVision – Smart Waste Management System</p>
+</footer>
+
+<script src="js/history.js"></script>
+</body>
+</html>
