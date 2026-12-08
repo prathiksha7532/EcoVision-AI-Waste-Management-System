@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | EcoVision</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">EcoVision</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scanner.html">AI Scanner</a>
+            <a href="suggestions.html">Suggestions</a>
+            <a href="history.html">History</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+</header>
+
+<main class="dashboard-section">
+    <h1>Waste Analytics Dashboard</h1>
+    <p>Understand your waste classification activity.</p>
+
+    <div class="dashboard-cards">
+        <div class="dashboard-card">
+            <h3>Total Scans</h3>
+            <p id="totalScans">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Different Categories</h3>
+            <p id="totalCategories">0</p>
+        </div>
+    </div>
+
+    <section class="chart-container">
+        <h2>Waste Category Distribution</h2>
+        <canvas id="wasteChart"></canvas>
+        <p id="noChartData">Your chart will appear after your first scan.</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 EcoVision – Smart Waste Management System</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
