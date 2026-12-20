@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoVision | Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f7f2;color:#183c2b}
+header{background:#12452d;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+.container{padding:30px 6%}
+h1{margin-bottom:10px}
+.subtitle{color:#68806e;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+.card{background:white;padding:23px;border-radius:12px;box-shadow:0 3px 12px #0000000b}
+.card span{font-size:27px}
+.card h3{font-size:14px;color:#68806e;margin-top:12px}
+.card strong{font-size:25px;display:block;margin-top:8px}
+h2{margin:35px 0 18px}
+.activity{background:white;padding:20px;border-radius:12px;line-height:2.2}
+.progress{height:10px;background:#dce9dd;border-radius:20px;margin:12px 0}
+.fill{height:10px;background:#20a45a;border-radius:20px}
+button{background:#16834b;color:white;border:0;padding:12px 20px;border-radius:7px;margin-top:20px}
+a{text-decoration:none}
+footer{text-align:center;padding:20px;color:#68806e}
+</style>
+</head>
+<body>
+<header>
+<h2 style="margin:0">🌱 EcoVision</h2>
+<a href="index.html">← Home</a>
+</header>
+
+<div class="container">
+<h1>Welcome to Dashboard 👋</h1>
+<p class="subtitle">Monitor waste management and recycling activities.</p>
+
+<div class="stats">
+<div class="card">
+<span>♻️</span>
+<h3>Total Waste Scanned</h3>
+<strong>120</strong>
+</div>
+<div class="card">
+<span>🥤</span>
+<h3>Plastic Waste</h3>
+<strong>35</strong>
+</div>
+<div class="card">
+<span>📄</span>
+<h3>Paper Waste</h3>
+<strong>28</strong>
+</div>
+<div class="card">
+<span>🍎</span>
+<h3>Organic Waste</h3>
+<strong>42</strong>
+</div>
+</div>
+
+<h2>Recycling Progress</h2>
+<div class="card">
+<p>Plastic Recycling – 70%</p>
+<div class="progress"><div class="fill" style="width:70%"></div></div>
+<p>Paper Recycling – 85%</p>
+<div class="progress"><div class="fill" style="width:85%"></div></div>
+<p>Organic Composting – 60%</p>
+<div class="progress"><div class="fill" style="width:60%"></div></div>
+</div>
+
+<h2>Recent Activity</h2>
+<div class="activity">
+<p>🥤 Plastic waste – Recyclable</p>
+<p>📄 Paper waste – Recyclable</p>
+<p>🍎 Organic waste – Compostable</p>
+<p>🍾 Glass waste – Recyclable</p>
+</div>
+
+<a href="index.html#scanner">
+<button>Start Waste Scanning →</button>
+</a>
+</div>
+
+<footer>© 2026 EcoVision | Smart Waste Management System</footer>
+</body>
+</html>
