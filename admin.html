@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoVision | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f8f3;color:#19452d}
+header{background:#12452d;color:white;padding:20px 7%}
+main{padding:30px 7%}
+.subtitle{color:#718276}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;margin-top:25px}
+.card{background:white;padding:23px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card span{font-size:30px}
+.card h3{font-size:14px;color:#718276}
+.card strong{font-size:25px}
+table{width:100%;background:white;border-collapse:collapse;margin-top:20px;border-radius:10px;overflow:hidden}
+td,th{padding:14px;text-align:left;border-bottom:1px solid #eee}
+th{background:#dff3e2}
+footer{text-align:center;padding:20px;color:#718276}
+a{color:#16834b}
+</style>
+</head>
+<body>
+<header>
+<h2>🌱 EcoVision Admin</h2>
+<a href="index.html" style="color:white">Home</a>
+</header>
+<main>
+<h1>Admin Dashboard</h1>
+<p class="subtitle">Waste management overview and monitoring.</p>
+
+<div class="grid">
+<div class="card"><span>👥</span><h3>Total Users</h3><strong>150</strong></div>
+<div class="card"><span>♻️</span><h3>Total Scans</h3><strong>520</strong></div>
+<div class="card"><span>🌱</span><h3>Recycled Items</h3><strong>380</strong></div>
+<div class="card"><span>📊</span><h3>Categories</h3><strong>6</strong></div>
+</div>
+
+<h2>Waste Category Overview</h2>
+<table>
+<tr><th>Category</th><th>Scans</th><th>Status</th></tr>
+<tr><td>Plastic</td><td>120</td><td>Recyclable</td></tr>
+<tr><td>Paper</td><td>100</td><td>Recyclable</td></tr>
+<tr><td>Glass</td><td>80</td><td>Recyclable</td></tr>
+<tr><td>Metal</td><td>70</td><td>Recyclable</td></tr>
+<tr><td>Organic</td><td>90</td><td>Compostable</td></tr>
+<tr><td>Cardboard</td><td>60</td><td>Recyclable</td></tr>
+</table>
+</main>
+<footer>© 2026 EcoVision | Admin Panel</footer>
+</body>
+</html>
