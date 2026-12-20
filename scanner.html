@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoVision | Smart Scanner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f8f2;color:#19452d}
+header{background:#12452d;color:white;padding:20px 7%;display:flex;justify-content:space-between}
+header a{color:white;text-decoration:none}
+main{padding:30px 7%;max-width:750px;margin:auto}
+h1{text-align:center}
+.intro{text-align:center;color:#718276;line-height:1.6}
+.box{background:white;padding:25px;border-radius:15px;margin-top:25px;box-shadow:0 3px 15px #0001}
+.upload{border:2px dashed #16834b;padding:25px;text-align:center;border-radius:12px}
+input,select{width:100%;padding:13px;margin-top:12px;border:1px solid #ccc;border-radius:8px}
+button{background:#16834b;color:white;border:0;padding:13px 20px;border-radius:8px;margin-top:18px;cursor:pointer;width:100%;font-weight:bold}
+img{max-width:100%;max-height:250px;margin-top:15px;border-radius:10px;display:none}
+#result{margin-top:20px;background:#e8f6e9;padding:18px;border-radius:10px;display:none;line-height:1.8}
+footer{text-align:center;padding:20px;color:#718276}
+</style>
+</head>
+<body>
+<header>
+<strong>🌱 EcoVision</strong>
+<a href="index.html">Home</a>
+</header>
+
+<main>
+<h1>♻️ Smart Waste Scanner</h1>
+<p class="intro">Upload a waste image, select its category and get a disposal recommendation.</p>
+
+<div class="box">
+<h2>Upload Waste Image</h2>
+<div class="upload">
+<p>📷 Choose a waste image</p>
+<input type="file" id="photo" accept="image/*" onchange="previewImage()">
+<img id="preview" alt="Waste preview">
+</div>
+
+<h3>Select Waste Category</h3>
+<select id="category">
+<option value="">Choose category</option>
+<option value="Plastic">Plastic</option>
+<option value="Paper">Paper</option>
+<option value="Glass">Glass</option>
+<option value="Metal">Metal</option>
+<option value="Organic">Organic Waste</option>
+<option value="Cardboard">Cardboard</option>
+<option value="Other">Other / Unknown</option>
+</select>
+
+<button onclick="scanWaste()">Classify Waste</button>
+<div id="result"></div>
+</div>
+
+<div class="box">
+<h2>📋 Recent Scans</h2>
+<div id="history">No scans yet.</div>
+<button onclick="clearHistory()">Clear Scan History</button>
+</div>
+</main>
+
+<footer>© 2026 EcoVision | Smart Waste Management</footer>
+
+<script>
+const tips={
+Plastic:"Place clean plastic in a suitable plastic recycling bin.",
+Paper:"Keep paper dry and send it for paper recycling.",
+Glass:"Separate glass carefully and use an approved collection bin.",
+Metal:"Separate metal containers for metal recycling.",
+Organic:"Place suitable food scraps in an organic compost bin.",
+Cardboard:"Flatten clean cardboard for recycling.",
+Other:"Check local waste collection guidance before disposal."
+};
+
+function previewImage(){
+const file=document.getElementById("photo").files[0];
+if(!file)return;
+const image=document.getElementById("preview");
+image.src=URL.createObjectURL(file);
+image.style.display="block";
+}
+
+function scanWaste(){
+const file=document.getElementById("photo").files[0];
+const type=document.getElementById("category").value;
+const result=document.getElementById("result");
+
+if(!file){
+alert("Please upload a waste image.");
+return;
+}
+if(!type){
+alert("Please select a waste category.");
+return;
+}
+
+const record={
+name:type,
+date:new Date().toLocaleString(),
+tip:tips[type]
+};
+
+let history=JSON.parse(localStorage.getItem("ecoScans")||"[]");
+history.unshift(record);
+localStorage.setItem("ecoScans",JSON.stringify(history));
+
+result.style.display="block";
+result.innerHTML="<h3>✅ Classification Result</h3>"+
+"<p>Category: <b>"+type+"</b></p>"+
+"<p>Method: User-selected category (demo)</p>"+
+"<p>Disposal recommendation: "+tips[type]+"</p>";
+
+showHistory();
+}
+
+function showHistory(){
+const history=JSON.parse(localStorage.getItem("ecoScans")||"[]");
+const area=document.getElementById("history");
+area.innerHTML=history.length?history.map(item=>
+"<p>♻️ <b>"+item.name+"</b><br><small>"+item.date+"</small></p>"
+).join("<hr>"):"No scans yet.";
+}
+
+function clearHistory(){
+localStorage.removeItem("ecoScans");
+showHistory();
+}
+
+showHistory();
+</script>
+</body>
+</html>
