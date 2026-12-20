@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoVision | Scan History</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f8f3;color:#19452d}
+header{background:#12452d;color:white;padding:20px 7%;display:flex;justify-content:space-between}
+header a{color:white;text-decoration:none}
+main{padding:30px 7%}
+h1{margin-bottom:10px}
+.subtitle{color:#718276;margin-bottom:25px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 3px 12px #0001}
+.item{display:flex;align-items:center;gap:15px}
+.emoji{font-size:30px}
+.details{flex:1}
+.details h3{margin:0 0 6px}
+.details p{margin:0;color:#718276;font-size:13px}
+.status{color:#16834b;font-weight:bold;font-size:13px}
+.empty{text-align:center;padding:35px}
+button{background:#16834b;color:white;padding:12px 20px;border:0;border-radius:7px;margin-top:15px}
+footer{text-align:center;padding:20px;color:#718276}
+</style>
+</head>
+<body>
+<header>
+<strong>🌱 EcoVision</strong>
+<a href="dashboard.html">Dashboard</a>
+</header>
+
+<main>
+<h1>📋 Scan History</h1>
+<p class="subtitle">View your recent waste classification activities.</p>
+
+<div id="historyList"></div>
+
+<a href="index.html#scanner">
+<button>Start New Scan</button>
+</a>
+</main>
+
+<footer>© 2026 EcoVision | Smart Waste Management</footer>
+
+<script>
+const history=[
+{icon:"🥤",name:"Plastic Waste",date:"20 December 2026",status:"Recyclable"},
+{icon:"📄",name:"Paper Waste",date:"19 December 2026",status:"Recyclable"},
+{icon:"🍎",name:"Organic Waste",date:"18 December 2026",status:"Compostable"},
+{icon:"🍾",name:"Glass Waste",date:"17 December 2026",status:"Recyclable"},
+{icon:"🥫",name:"Metal Waste",date:"16 December 2026",status:"Recyclable"}
+];
+
+const list=document.getElementById("historyList");
+
+history.forEach(item=>{
+list.innerHTML+=`
+<div class="card">
+<div class="item">
+<div class="emoji">${item.icon}</div>
+<div class="details">
+<h3>${item.name}</h3>
+<p>${item.date}</p>
+</div>
+<div class="status">${item.status}</div>
+</div>
+</div>`;
+});
+</script>
+</body>
+</html>
