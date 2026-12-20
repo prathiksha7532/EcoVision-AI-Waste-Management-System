@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoVision | Smart Waste Management</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5faf5;color:#183c2b}
+header{background:#123f2a;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{padding:65px 8%;background:linear-gradient(120deg,#dff5df,#f4fff4);text-align:center}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:16px;line-height:1.7;color:#496b54}
+.btn{background:#16834b;color:white;border:0;padding:13px 22px;border-radius:8px;margin-top:22px;cursor:pointer;font-weight:bold}
+section{padding:45px 8%;text-align:center}
+h2{margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:15px}
+.card{background:white;padding:22px 12px;border-radius:13px;box-shadow:0 3px 14px #0000000c}
+.card span{font-size:30px}
+.card h3{margin-top:12px;font-size:16px}
+.scanner{background:white;border-radius:15px;padding:25px;max-width:500px;margin:auto;box-shadow:0 3px 15px #00000010}
+input{margin-top:15px;max-width:100%}
+#result{margin-top:20px;line-height:1.8;font-weight:bold}
+footer{background:#123f2a;color:white;text-align:center;padding:22px}
+@media(max-width:600px){.hero h1{font-size:29px}nav{line-height:2}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌱 EcoVision</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#scanner">Scanner</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Smart Waste Management</h1>
+<p>Building a cleaner and greener future through smart waste classification and recycling awareness.</p>
+<button class="btn" onclick="document.getElementById('scanner').scrollIntoView()">Explore Scanner</button>
+</div>
+
+<section id="categories">
+<h2>♻️ Waste Categories</h2>
+<div class="grid">
+<div class="card"><span>🥤</span><h3>Plastic</h3></div>
+<div class="card"><span>📄</span><h3>Paper</h3></div>
+<div class="card"><span>🍾</span><h3>Glass</h3></div>
+<div class="card"><span>🥫</span><h3>Metal</h3></div>
+<div class="card"><span>🍎</span><h3>Organic</h3></div>
+<div class="card"><span>📦</span><h3>Cardboard</h3></div>
+</div>
+</section>
+
+<section id="scanner">
+<h2>🔍 Waste Scanner Demo</h2>
+<div class="scanner">
+<p>Select a waste category to see a disposal recommendation.</p>
+<select id="waste" style="padding:12px;margin-top:18px;width:100%;border:1px solid #ccc;border-radius:7px">
+<option value="">Select waste type</option>
+<option>Plastic</option>
+<option>Paper</option>
+<option>Glass</option>
+<option>Metal</option>
+<option>Organic</option>
+<option>Cardboard</option>
+</select>
+<br>
+<button class="btn" onclick="classify()">Classify Waste</button>
+<div id="result"></div>
+</div>
+</section>
+
+<section id="about">
+<h2>🌍 About EcoVision</h2>
+<p>EcoVision promotes responsible waste segregation, recycling and environmental sustainability through digital technology.</p>
+</section>
+
+<footer>
+<p>© 2026 EcoVision | Smart Waste Management System</p>
+<p>Reduce • Reuse • Recycle 🌱</p>
+</footer>
+
+<script>
+function classify(){
+const type=document.getElementById('waste').value;
+const tips={
+Plastic:"Place clean plastic in the designated plastic recycling bin.",
+Paper:"Keep paper dry and place it in the paper recycling bin.",
+Glass:"Separate glass and use an appropriate glass collection bin.",
+Metal:"Separate metal cans and send them to a metal recycling facility.",
+Organic:"Put food scraps in a suitable compost or organic waste bin.",
+Cardboard:"Flatten clean cardboard and place it in the paper recycling collection."
+};
+document.getElementById('result').innerHTML=type
+? "Category: "+type+"<br>Recommendation: "+tips[type]
+: "Please select a waste category.";
+}
+</script>
+</body>
+</html>
